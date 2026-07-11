@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "PowerShell(& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root --password= -h 127.0.0.1 -P 3306 -e \"SELECT VERSION\\(\\);\")",
+      "PowerShell($env:MYSQL_PWD='Ronnakorn4-15'; & 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root -h 127.0.0.1 -P 3306 -e \"SELECT VERSION\\(\\);\")",
+      "PowerShell($p = Start-Process -FilePath 'C:\\\\xampp\\\\php\\\\php.exe' -ArgumentList '-S','localhost:8080','C:\\\\coding\\\\clinic\\\\backend\\\\public\\\\index.php' -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 2; try { \\(Invoke-WebRequest -Uri 'http://localhost:8080/api/settings' -UseBasicParsing\\).Content } finally { Stop-Process -Id $p.Id -Force -Confirm:$false })",
+      "PowerShell($env:MYSQL_PWD='Ronnakorn4-15'; cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -h 127.0.0.1 --default-character-set=utf8mb4 < C:\\\\coding\\\\clinic\\\\backend\\\\database\\\\schema.sql'; cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -h 127.0.0.1 --default-character-set=utf8mb4 < C:\\\\coding\\\\clinic\\\\backend\\\\database\\\\seed.sql'; & 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root -h 127.0.0.1 --default-character-set=utf8mb4 -e \"SELECT value FROM clinic_db.settings WHERE ``key``='currency';\")"
+    ]
+  }
+}
