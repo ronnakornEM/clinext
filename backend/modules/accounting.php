@@ -16,6 +16,11 @@
 //
 // Income is payment-based: SUM(payments.amount) — NOT invoice-status-based.
 // This module reads invoices/payments read-only; it only writes the expenses table.
+//
+// Expenses also support file attachments (images / documents) via the shared
+// attachments sub-routes: /api/expenses/{id}/attachments[...]
+
+require_once __DIR__ . '/../lib/attachments.php';
 
 const ACCOUNTING_EXPENSE_COLS = [
     'date', 'category', 'description', 'amount', 'payment_method', 'reference',
@@ -73,6 +78,9 @@ function accounting_validate_expense(array $data, bool $creating): void
 function handle_request(string $method, string $resource, array $seg): void
 {
     if ($resource === 'expenses') {
+        // Attachment sub-routes: /api/expenses/{id}/attachments[...] (exits when matched).
+        att_handle('expense', 'expenses', $method, $seg, fn($id) => accounting_get_expense($id) !== null);
+
         // GET /api/expenses?from=&to=&category=&search=
         if ($method === 'GET' && !isset($seg[0])) {
             $where = [];
@@ -96,7 +104,10 @@ function handle_request(string $method, string $resource, array $seg): void
                 $params[] = "%$search%";
                 $params[] = "%$search%";
             }
-            $sql = 'SELECT * FROM expenses';
+            $sql = 'SELECT expenses.*,
+                       (SELECT COUNT(*) FROM attachments a
+                        WHERE a.entity_type = \'expense\' AND a.entity_id = expenses.id) AS attachment_count
+                    FROM expenses';
             if ($where) $sql .= ' WHERE ' . implode(' AND ', $where);
             $sql .= ' ORDER BY `date` DESC, id DESC LIMIT 500';
             json_ok(q_all($sql, $params));
@@ -125,6 +136,7 @@ function handle_request(string $method, string $resource, array $seg): void
         if ($method === 'DELETE' && isset($seg[0])) {
             $id = (int) $seg[0];
             if (!accounting_get_expense($id)) json_error('Expense not found', 404);
+            att_delete_for('expense', $id);
             q_exec('DELETE FROM expenses WHERE id = ?', [$id]);
             json_ok(['deleted' => true]);
         }

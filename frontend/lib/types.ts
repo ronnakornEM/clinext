@@ -191,6 +191,19 @@ export interface Expense {
   payment_method: "cash" | "card" | "transfer" | "other";
   reference: string | null;
   created_at: string;
+  attachment_count?: number; // provided by the expenses list endpoint
+}
+
+/** A file (image or document) attached to an invoice or expense. */
+export interface Attachment {
+  id: number;
+  filename: string;
+  mime_type: string;
+  size_bytes: number;
+  created_at: string;
+  is_image: boolean;
+  download_path: string; // relative to the API base — use apiUrl() to resolve
+  data?: string;         // full data URL — only present on the single GET
 }
 
 export interface Icd10Code {

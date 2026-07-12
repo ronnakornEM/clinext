@@ -43,6 +43,7 @@ import {
   Tr,
 } from "@/components/ui";
 import Receipt from "../Receipt";
+import AttachmentSection from "@/components/AttachmentSection";
 
 const statusTone: Record<InvoiceStatus, BadgeTone> = {
   paid: "green",
@@ -321,6 +322,11 @@ export default function InvoicesPage() {
                   onError={setActionError}
                 />
               )}
+            </div>
+
+            {/* Attachments (scans, receipts, referrals…) */}
+            <div className="mt-4 rounded-xl border border-gray-100 p-4">
+              <AttachmentSection entity="invoices" id={detail.id} />
             </div>
 
             <div className="mt-4 flex flex-wrap justify-end gap-2">

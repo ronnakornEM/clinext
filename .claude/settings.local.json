@@ -7,7 +7,22 @@
       "PowerShell(& 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root --password= -h 127.0.0.1 -P 3306 -e \"SELECT VERSION\\(\\);\")",
       "PowerShell($env:MYSQL_PWD='Ronnakorn4-15'; & 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root -h 127.0.0.1 -P 3306 -e \"SELECT VERSION\\(\\);\")",
       "PowerShell($p = Start-Process -FilePath 'C:\\\\xampp\\\\php\\\\php.exe' -ArgumentList '-S','localhost:8080','C:\\\\coding\\\\clinic\\\\backend\\\\public\\\\index.php' -PassThru -WindowStyle Hidden; Start-Sleep -Seconds 2; try { \\(Invoke-WebRequest -Uri 'http://localhost:8080/api/settings' -UseBasicParsing\\).Content } finally { Stop-Process -Id $p.Id -Force -Confirm:$false })",
-      "PowerShell($env:MYSQL_PWD='Ronnakorn4-15'; cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -h 127.0.0.1 --default-character-set=utf8mb4 < C:\\\\coding\\\\clinic\\\\backend\\\\database\\\\schema.sql'; cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -h 127.0.0.1 --default-character-set=utf8mb4 < C:\\\\coding\\\\clinic\\\\backend\\\\database\\\\seed.sql'; & 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root -h 127.0.0.1 --default-character-set=utf8mb4 -e \"SELECT value FROM clinic_db.settings WHERE ``key``='currency';\")"
+      "PowerShell($env:MYSQL_PWD='Ronnakorn4-15'; cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -h 127.0.0.1 --default-character-set=utf8mb4 < C:\\\\coding\\\\clinic\\\\backend\\\\database\\\\schema.sql'; cmd /c '\"C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe\" -u root -h 127.0.0.1 --default-character-set=utf8mb4 < C:\\\\coding\\\\clinic\\\\backend\\\\database\\\\seed.sql'; & 'C:\\\\Program Files\\\\MySQL\\\\MySQL Server 8.0\\\\bin\\\\mysql.exe' -u root -h 127.0.0.1 --default-character-set=utf8mb4 -e \"SELECT value FROM clinic_db.settings WHERE ``key``='currency';\")",
+      "Bash(\"/c/xampp/mysql/bin/mysql.exe\" -u root -pRonnakorn4-15 clinic_db)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(cat)",
+      "Bash(/c/xampp/php/php.exe /c/Users/ronna/AppData/Local/Temp/claude/C--coding-clinic/18fb47ac-ab1d-44df-8525-951bcb3d0551/scratchpad/mig.php)",
+      "WebSearch",
+      "Bash(\"/c/xampp/php/php.exe\" -l backend/lib/attachments.php)",
+      "Bash(\"/c/xampp/php/php.exe\" -l backend/modules/accounting.php)",
+      "Bash(\"/c/xampp/php/php.exe\" -l backend/modules/pos.php)",
+      "Bash(\"/c/xampp/php/php.exe\" -S localhost:8091 -t backend/public backend/public/index.php)",
+      "Bash(curl.exe -s \"http://localhost:8091/api/expenses\")",
+      "Bash(curl.exe -s -X DELETE \"http://localhost:8091/api/invoices/14/attachments/2\")",
+      "Bash(kill %1)",
+      "Bash(/c/xampp/php/php.exe -r '$c=require \"backend/config.php\";$p=new PDO\\(\"mysql:host=127.0.0.1;port=3306;dbname=clinic_db\",$c[\"db_user\"],$c[\"db_pass\"]\\);$n=$p->query\\(\"SELECT COUNT\\(*\\) FROM attachments\"\\)->fetchColumn\\(\\);echo \"attachments rows remaining: $n\\\\n\";if\\($n==0\\)$p->exec\\(\"ALTER TABLE attachments AUTO_INCREMENT=1\"\\);')",
+      "Bash(\"/c/xampp/php/php.exe\" -S localhost:8093 -t backend/public backend/public/index.php)",
+      "Bash(curl.exe -s \"http://localhost:8093/api/invoices\")"
     ]
   }
 }

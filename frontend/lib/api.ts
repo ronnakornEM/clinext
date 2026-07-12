@@ -17,6 +17,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return body.data as T;
 }
 
+/** Absolute URL for a resource path (e.g. a file download), for <img>/<a href>. */
+export function apiUrl(path: string): string {
+  return `${BASE}${path}`;
+}
+
 export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, data?: unknown) =>

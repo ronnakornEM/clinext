@@ -9,6 +9,11 @@
 //                         {status:'cancelled'} restocks + logs revision,
 //                         {action:'update', items, discount?, tax?, ...} full edit
 //   payments: GET /api/payments?invoice_id= | POST {invoice_id, amount, method, note?}
+//
+// Invoices also support file attachments (images / documents) via the shared
+// attachments sub-routes: /api/invoices/{id}/attachments[...]
+
+require_once __DIR__ . '/../lib/attachments.php';
 
 /** Rollback any open transaction then send a JSON error. */
 function pos_fail(string $msg, int $code = 400): void
@@ -311,6 +316,10 @@ function pos_edit_invoice(int $id, array $inv, array $data): void
 function pos_handle_invoices(string $method, array $seg): void
 {
     $id = isset($seg[0]) ? (int) $seg[0] : null;
+
+    // Attachment sub-routes: /api/invoices/{id}/attachments[...] (exits when matched).
+    att_handle('invoice', 'invoices', $method, $seg,
+        fn($iid) => q_one('SELECT id FROM invoices WHERE id = ?', [$iid]) !== null);
 
     if ($method === 'GET' && $id !== null && ($seg[1] ?? '') === 'history') {
         if (!q_one('SELECT id FROM invoices WHERE id = ?', [$id])) {

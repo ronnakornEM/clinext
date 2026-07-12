@@ -3,9 +3,10 @@
 // Expenses tab: filterable expense list with add/edit/delete.
 
 import { useCallback, useEffect, useState } from "react";
-import { Pencil, Plus, ReceiptText, Trash2 } from "lucide-react";
+import { Paperclip, Pencil, Plus, ReceiptText, Trash2 } from "lucide-react";
 import { api, money, fmtDate, todayStr } from "@/lib/api";
 import type { Expense } from "@/lib/types";
+import AttachmentSection from "@/components/AttachmentSection";
 import {
   Badge,
   type BadgeTone,
@@ -84,6 +85,7 @@ export default function ExpensesTab() {
   const [error, setError] = useState<string | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [attachExpense, setAttachExpense] = useState<Expense | null>(null);
   const [editing, setEditing] = useState<Expense | null>(null);
   const [form, setForm] = useState<ExpenseForm>(emptyForm());
   const [saving, setSaving] = useState(false);
@@ -245,6 +247,18 @@ export default function ExpensesTab() {
                 <Td className="whitespace-nowrap font-medium">฿{money(exp.amount)}</Td>
                 <Td className="whitespace-nowrap text-right">
                   <button
+                    onClick={() => setAttachExpense(exp)}
+                    title="Attachments"
+                    className="relative cursor-pointer rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-primary-mist hover:text-primary-dark"
+                  >
+                    <Paperclip className="h-4 w-4" />
+                    {(exp.attachment_count ?? 0) > 0 && (
+                      <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white">
+                        {exp.attachment_count}
+                      </span>
+                    )}
+                  </button>
+                  <button
                     onClick={() => openEdit(exp)}
                     title="Edit expense"
                     className="cursor-pointer rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-primary-mist hover:text-primary-dark"
@@ -344,6 +358,35 @@ export default function ExpensesTab() {
             {editing ? "Save Changes" : "Add Expense"}
           </Button>
         </div>
+      </Modal>
+
+      {/* Attachments modal */}
+      <Modal
+        open={attachExpense !== null}
+        onClose={() => setAttachExpense(null)}
+        title={
+          attachExpense
+            ? `Attachments — ${fmtDate(attachExpense.date)}${
+                attachExpense.description ? ` · ${attachExpense.description}` : ""
+              }`
+            : "Attachments"
+        }
+      >
+        {attachExpense && (
+          <AttachmentSection
+            entity="expenses"
+            id={attachExpense.id}
+            onCountChange={(count) =>
+              setExpenses((prev) =>
+                prev
+                  ? prev.map((e) =>
+                      e.id === attachExpense.id ? { ...e, attachment_count: count } : e
+                    )
+                  : prev
+              )
+            }
+          />
+        )}
       </Modal>
     </div>
   );
